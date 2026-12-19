@@ -92,7 +92,8 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 const ask=m=>new Promise(r=>{const o=$('#modal');o.hidden=false;o.innerHTML='<div class="box"><p>'+esc(m)+'</p><div class="row"><button id="n">Cancel</button><button class="pri" id="y">Confirm</button></div></div>';$('#y').onclick=()=>{o.hidden=true;r(true)};$('#n').onclick=()=>{o.hidden=true;r(false)}});
 function applyTheme(){let t=S.theme;if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';const r=document.documentElement;r.dataset.theme=t;r.style.setProperty('--ac',S.accent);
 const h=S.accent.replace('#',''),l=(parseInt(h.substr(0,2),16)*299+parseInt(h.substr(2,2),16)*587+parseInt(h.substr(4,2),16)*114)/1000;r.style.setProperty('--on',l>150?'#0b0d10':'#fff');
-// Use the uploaded apple-touch-icon.png file; do not override it dynamically.}
+// Use the uploaded apple-touch-icon.png file; do not override it dynamically.
+}
 const sortS=()=>[...SES].sort((a,b)=>b.date.localeCompare(a.date)||(b.updated||0)-(a.updated||0));
 function last(id,before){for(const s of sortS())if(s.ex[id]&&(!before||s.date<before))return{s,e:s.ex[id]};return null}
 const setsTxt=(x,e)=>e.sets.map(s=>x.f.map(([k])=>s[k]==null?'–':s[k]).join('/')).join(', ')+(x.f.length===1?(x.time?' sec':' reps'):' ('+x.f.map(f=>f[1]).join('/')+')');
